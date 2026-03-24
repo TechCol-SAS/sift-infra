@@ -1,0 +1,24 @@
+services:
+  db:
+    container_name: sift-db
+    image: postgres:17-alpine
+    restart: always
+    environment:
+      POSTGRES_HOST: ${DB_HOST}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - sift-db:/var/lib/postgresql/data
+    networks:
+      - sift-net
+
+volumes:
+  sift-db:
+
+networks:
+  sift-net:
+    name: sift-net
+    driver: bridge
